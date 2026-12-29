@@ -49,7 +49,9 @@
   <meta name="theme-color" content="#102442">
   <title>Gullicksen Realty | Cherokee County, Georgia</title>
   <meta name="description" content="Buy or sell a home in Cherokee County with Mike Gullicksen of ERA Sunrise Realty.">
-  <link rel="stylesheet" href="homepage/style.css">
+  <link rel="stylesheet" href="homepage/services.css">
+  <script src="homepage/heritage.js" defer></script>
+  <script src="homepage/home-tools.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -68,6 +70,7 @@
       <nav aria-label="Main navigation">
         <a href="#buy">Buy</a>
         <a href="#sell">Sell</a>
+        <a href="#veterans">Veterans</a>
         <a href="#about">About</a>
       </nav>
       <a class="button button-navy header-contact" href="#contact">Contact Mike</a>
@@ -75,11 +78,15 @@
   </header>
   <main id="main">
     <div class="heritage">
+      <video class="heritage-flag" aria-hidden="true" muted loop playsinline
+        preload="none" poster="homepage/heritage.webp" src="homepage/heritage.mp4"
+        disablepictureinpicture></video>
       <div class="wrap heritage-inner">
-        <img src="homepage/eagle-left.webp" alt="" width="500" height="500" fetchpriority="high">
+        <img src="homepage/painted-eagle-left.webp" alt="" width="500" height="500" fetchpriority="high">
         <p>Semper Fi</p>
-        <img src="homepage/eagle-right.webp" alt="" width="500" height="500" fetchpriority="high">
+        <img src="homepage/painted-eagle-right.webp" alt="" width="500" height="500" fetchpriority="high">
       </div>
+      <button class="motion-toggle" type="button" aria-label="Play flag animation" hidden></button>
     </div>
     <section class="hero">
       <div class="wrap hero-layout">
@@ -88,10 +95,6 @@
           <h1>Serving those<br class="hero-break"> who <em>served.</em></h1>
           <p class="hero-subtitle">And everyone in between.</p>
           <p class="hero-description">Buy or sell with Mike Gullicksen, a Marine veteran and local real estate agent.</p>
-          <div class="actions">
-            <a class="button button-gold" href="#buy">Find a home</a>
-            <a class="button button-outline" href="#sell">Sell your home</a>
-          </div>
         </div>
         <figure class="hero-figure">
           <img src="homepage/georgia-home.webp" alt="Illustrative image of a Craftsman-style home with a front porch and mature trees" width="1536" height="1024" fetchpriority="high">
@@ -100,21 +103,169 @@
       </div>
     </section>
 
-    <section class="services">
-      <div class="wrap services-layout">
-        <article class="service" id="buy">
-          <p class="eyebrow eyebrow-gold">For buyers</p>
-          <h2>Find your next home.</h2>
-          <p>Explore what’s on the market, then talk with Mike about neighborhoods, showings, and what to look for in an offer.</p>
-          <a class="button button-on-navy" href="https://www.georgiamls.com/real-estate/homes">Browse Georgia MLS</a>
-        </article>
-        <article class="service" id="sell">
-          <p class="eyebrow eyebrow-gold">For sellers</p>
-          <h2>Know what your home is worth.</h2>
-          <p>Start with a free market analysis. Mike can walk you through comparable sales and help you plan your price, timing, and prep.</p>
-          <a class="button button-on-navy" href="https://gullicksenrealty.com/contact.html">Request a market analysis</a>
-        </article>
+    <section class="services" aria-label="Real estate services">
+      <div class="wrap">
+        <div class="service-tabs" role="tablist" aria-label="Choose a service">
+          <button type="button" role="tab" id="buy" aria-selected="true" aria-controls="home-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg>
+            <span>Property search</span>
+          </button>
+          <button type="button" role="tab" id="sell" aria-selected="false" aria-controls="home-value" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 10-8 10 8m-18-1v12h6v-7h4v7h6V9"/></svg>
+            <span>Home valuation</span>
+          </button>
+          <button type="button" role="tab" id="veterans" aria-selected="false" aria-controls="military-guides" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5 12 2l8.5 3.5v5c0 5-3 9-8.5 11.5-5.5-2.5-8.5-6.5-8.5-11.5Z"/><path stroke="none" fill="currentColor" d="m12 6 1.5 3.2 3.6.5-2.6 2.5.6 3.6-3.1-1.7-3.1 1.7.6-3.6-2.6-2.5 3.6-.5Z"/></svg>
+            <span>Veterans <span class="long-title">resource center</span><span class="short-title">center</span></span>
+          </button>
+        </div>
+        <div role="tabpanel" id="home-search" aria-labelledby="buy">
+          <form id="mls" action="https://www.georgiamls.com/real-estate/searchaction" target="_blank" rel="noopener noreferrer" method="get">
+            <input type="hidden" name="Sts" value="GA">
+            <input type="hidden" name="ptyp" value="Residential">
+            <input type="hidden" name="StnS" value="Active">
+            <input type="hidden" id="location-param" name="cnty" value="Cherokee">
+            <div class="search-fields">
+              <label class="location">Georgia city, county or ZIP
+                <input id="location" type="text" placeholder="Cherokee County" list="areas" maxlength="65" autocomplete="off" enterkeyhint="search">
+              </label>
+              <datalist id="areas">
+                <option value="Cherokee County"></option>
+                <option value="Canton"></option>
+                <option value="Woodstock"></option>
+                <option value="Holly Springs"></option>
+                <option value="Ball Ground"></option>
+                <option value="Waleska"></option>
+                <option value="BridgeMill"></option>
+              </datalist>
+              <label class="price">Max price
+                <select name="lph">
+                  <option value="">Any price</option>
+                  <option value="250000">$250,000</option>
+                  <option value="300000">$300,000</option>
+                  <option value="350000">$350,000</option>
+                  <option value="400000">$400,000</option>
+                  <option value="450000">$450,000</option>
+                  <option value="500000">$500,000</option>
+                  <option value="550000">$550,000</option>
+                  <option value="600000">$600,000</option>
+                  <option value="650000">$650,000</option>
+                  <option value="700000">$700,000</option>
+                  <option value="750000">$750,000</option>
+                  <option value="800000">$800,000</option>
+                  <option value="900000">$900,000</option>
+                  <option value="1000000">$1,000,000</option>
+                  <option value="1500000">$1,500,000</option>
+                  <option value="2000000">$2,000,000</option>
+                </select>
+              </label>
+              <label>Beds
+                <select name="beds">
+                  <option value="">Any</option><option value="1">1+</option><option value="2">2+</option>
+                  <option value="3">3+</option><option value="4">4+</option><option value="5">5+</option>
+                </select>
+              </label>
+              <label>Full baths
+                <select name="bath">
+                  <option value="">Any</option><option value="1">1+</option><option value="2">2+</option>
+                  <option value="3">3+</option><option value="4">4+</option>
+                </select>
+              </label>
+              <button type="submit" class="button button-gold" aria-describedby="results-note">Search homes</button>
+            </div>
+            <div class="search-footer">
+              <p id="results-note">Active listings for Cherokee County open on Georgia MLS in a new tab.</p>
+              <button type="reset" class="subtle">Reset filters</button>
+            </div>
+          </form>
+        </div>
+        <div role="tabpanel" id="home-value" aria-labelledby="sell" hidden>
+          <div class="service-columns">
+            <div class="intro">
+              <h2>What’s my home worth?</h2>
+              <p>For a free market analysis, Mike compares recent sales near you with your home’s size, condition and upgrades. You’ll get a suggested price range and the sales behind it.</p>
+              <p class="request-note"><strong>What happens next?</strong> Review your details before sending. Mike will follow up by email about your home. <a href="privacy.html">Privacy policy</a></p>
+            </div>
+            <form id="value-request" autocomplete="off">
+              <label>Property address
+                <input id="address" placeholder="Street and unit number" maxlength="120" required pattern=".*\S.*">
+              </label>
+              <label>City or ZIP
+                <input id="town" placeholder="Canton, GA" required maxlength="65">
+              </label>
+              <label>Your name
+                <input id="owner" placeholder="First and last name" required maxlength="90" pattern=".*\S.*">
+              </label>
+              <label>Email address
+                <input id="reply" type="email" placeholder="you@example.com" maxlength="150" required>
+              </label>
+              <input id="botcheck" type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+              <label class="field-wide">Home details <span>(optional)</span>
+                <textarea rows="2" id="notes" placeholder="Square footage, recent updates or plans to sell" maxlength="500"></textarea>
+              </label>
+              <div class="form-actions">
+                <button type="submit" disabled class="button button-gold">Review request</button>
+                <button type="reset" class="subtle">Clear form</button>
+              </div>
+            </form>
+            <div id="review" hidden>
+              <h3 tabindex="-1">Your valuation request</h3>
+              <dl>
+                <dt>Property</dt><dd id="summary-property"></dd>
+                <dt>Contact</dt><dd id="summary-contact"></dd>
+                <dt>Home details</dt><dd id="summary-notes"></dd>
+              </dl>
+              <p id="request-status" role="status" aria-live="polite">Check your details, then send your request to Mike.</p>
+              <div class="form-actions">
+                <button type="button" class="button button-gold" id="send">Send request</button>
+                <button type="button" class="subtle" id="edit">Edit details</button>
+                <button type="button" class="subtle" id="clear">Start over</button>
+              </div>
+            </div>
+            <div id="sent" hidden>
+              <h3 tabindex="-1">Thank you. Your request was sent.</h3>
+              <p>Mike will follow up by email. To reach him directly, call <a href="tel:+14706021110">(470) 602-1110</a>.</p>
+              <button type="button" class="subtle" id="again">Request another valuation</button>
+            </div>
+          </div>
+        </div>
+        <div role="tabpanel" id="military-guides" aria-labelledby="veterans" hidden>
+          <div class="service-columns">
+            <div class="intro">
+              <h2>Veterans resource center</h2>
+              <p>Buying with a VA loan or moving to Cherokee County on orders? Mike is a Marine veteran who can help you plan a house hunt around your move.</p>
+              <a class="button button-on-navy" href="#contact">Talk with Mike</a>
+            </div>
+            <div class="guides">
+              <details open>
+                <summary>Buying a home with a VA loan</summary>
+                <p>Start with VA’s eligibility guide. A Certificate of Eligibility (COE) shows a lender that you meet the service requirements for a VA home loan.</p>
+                <div class="guide-links">
+                  <a href="https://www.va.gov/housing-assistance/home-loans/eligibility/" target="_blank" rel="noopener noreferrer">Check eligibility</a>
+                  <a href="https://www.va.gov/housing-assistance/home-loans/how-to-request-coe/" target="_blank" rel="noopener noreferrer">Request a COE</a>
+                  <a href="https://www.va.gov/housing-assistance/home-loans/home-buying-process/" target="_blank" rel="noopener noreferrer">See the buying steps</a>
+                </div>
+              </details>
+              <details>
+                <summary>Planning a PCS move</summary>
+                <p>Build a moving checklist with Military OneSource. Share your arrival date and preferred commute with Mike to plan home tours.</p>
+                <div class="guide-links"><a href="https://planmymove.militaryonesource.mil/" target="_blank" rel="noopener noreferrer">Build my moving checklist</a></div>
+              </details>
+              <details>
+                <summary>Housing grants for disabled veterans</summary>
+                <p>Planning a more accessible home? Check which service-connected disabilities and home adaptations the VA’s housing grants cover, and how to apply.</p>
+                <div class="guide-links"><a href="https://www.va.gov/housing-assistance/disability-housing-grants/" target="_blank" rel="noopener noreferrer">Explore VA housing grants</a></div>
+              </details>
+              <details>
+                <summary>Cherokee County property tax exemptions</summary>
+                <p>Look for the Disabled Veteran’s Exemption (ES5) on the county’s homestead page. Confirm required documents and filing dates with the Tax Assessor’s Office.</p>
+                <div class="guide-links"><a href="https://www.cherokeecountyga.gov/Tax-Assessors-Office/homestead-exemptions/" target="_blank" rel="noopener noreferrer">See county exemptions</a></div>
+              </details>
+            </div>
+          </div>
+        </div>
       </div>
+      <noscript><p class="wrap">Enable JavaScript for the home valuation form, veteran resources and location filters, or <a href="https://www.georgiamls.com/real-estate/homes">open Georgia MLS</a>.</p></noscript>
     </section>
 
     <section class="about wrap" id="about">
@@ -159,7 +310,7 @@
         </div>
       </div>
       <div class="footer-links">
-        <a href="https://gullicksenrealty.com/listings.html">Our listings</a>
+        <a href="#buy">Search homes</a>
         <a href="https://gullicksenrealty.com/sms-optin.html">SMS options</a>
         <a href="https://www.instagram.com/gullicksen_realty/">Instagram</a>
       </div>
